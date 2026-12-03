@@ -9,7 +9,7 @@ Attach files that are already stored in Dolibarr to emails: a proposal PDF, a pr
 - **Add from Dolibarr…** appears next to the **Attach** button of the **Send by email** form on every card (third party, contact, project, product, proposal, order, invoice, supplier proposal/order/invoice, contract, intervention, shipment).
 - The same picker is available to other modules. [Convomail](https://github.com/zacharymelo/convomail) uses it in its compose page when this module is enabled.
 - The picker has four tabs:
-  - **Linked records:** files of the record the email is sent from, its third party and project, the contact, and the latest proposals, orders and invoices of the third party (click one to see its files).
+  - **Linked records:** files of the record the email is sent from, its third party and project, the contact, the records the contact takes part in (as a contact of a proposal, order, project...), and the latest documents of every kind of the third party: proposals, orders, invoices, supplier proposals, orders and invoices, contracts, interventions, shipments and projects, 10 of each at most (click one to see its files).
   - **Products:** search a product or service by ref or label, then pick among its photos and documents.
   - **Documents:** the folders of the Documents (ECM) module, and the medias library.
   - **Search:** file names in Dolibarr's file index.

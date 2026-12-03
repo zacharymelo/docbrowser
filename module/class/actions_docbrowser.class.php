@@ -1,5 +1,6 @@
 <?php
 /* Copyright (C) 2026 DPG Supply
+ * Copyright (C) 2026 Nick Fragoulis
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -195,7 +196,7 @@ class ActionsDocBrowser
 			'DocBrowserAddFromDolibarr', 'DocBrowserTitle', 'DocBrowserTabLinked', 'DocBrowserTabProducts', 'DocBrowserTabDocuments',
 			'DocBrowserTabSearch', 'DocBrowserDocuments', 'DocBrowserMedias', 'DocBrowserAdd', 'DocBrowserCancel', 'DocBrowserNoFiles',
 			'DocBrowserNoLinked', 'DocBrowserSearchProducts', 'DocBrowserSearchFiles', 'DocBrowserSearchHelp', 'DocBrowserLoading',
-			'DocBrowserRecent', 'DocBrowserWillLink', 'DocBrowserRemove', 'DocBrowserError', 'DocBrowserTypeMore', 'DocBrowserNoAccess',
+			'DocBrowserRecent', 'DocBrowserContactDocuments', 'DocBrowserWillLink', 'DocBrowserRemove', 'DocBrowserError', 'DocBrowserTypeMore', 'DocBrowserNoAccess',
 			'DocBrowserSelected', 'DocBrowserUp',
 		);
 		$labels = array();

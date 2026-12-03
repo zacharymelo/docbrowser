@@ -1,0 +1,53 @@
+# Copyright (C) 2026 DPG Supply
+# Copyright (C) 2026 Nick Fragoulis
+# Document Browser
+
+Module194283Name = Document Browser
+Module194283Desc = Επισύναψη σε email αρχείων που είναι αποθηκευμένα στο Dolibarr (εγγραφές, προϊόντα, Έγγραφα, πολυμέσα), ως συνημμένα ή ως σύνδεσμοι κοινής χρήσης
+Permission19428301 = Επισύναψη σε email αρχείων που είναι αποθηκευμένα στο Dolibarr
+
+DocBrowserSetup = Ρυθμίσεις του Document Browser
+DocBrowserSetupPage = Τα αρχεία που επιλέγονται αντιγράφονται όταν προστίθενται σε ένα email, έτσι τα πρωτότυπα δεν αλλάζουν ούτε διαγράφονται ποτέ.
+DocBrowserMaxAttach = Μέγιστο συνολικό μέγεθος συνημμένων (MB)
+DocBrowserMaxAttachDesc = Όταν τα συνημμένα ενός email μαζί ξεπερνούν αυτό το μέγεθος, τα μεγαλύτερα αρχεία που επιλέχθηκαν από το Dolibarr στέλνονται αντί γι' αυτό ως σύνδεσμοι κοινής χρήσης. Τα αρχεία που ανεβαίνουν από τον υπολογιστή επισυνάπτονται πάντα. 0 = πάντα επισύναψη.
+DocBrowserResize = Σμίκρυνση συνημμένων εικόνων (μεγαλύτερη πλευρά, pixel)
+DocBrowserResizeDesc = Οι εικόνες JPEG, PNG, GIF και WebP που είναι μεγαλύτερες από αυτό στέλνονται ως μικρότερο αντίγραφο. Οι σύνδεσμοι κοινής χρήσης δίνουν πάντα το πρωτότυπο. 0 = αποστολή των πρωτοτύπων.
+DocBrowserExpire = Αφαίρεση των συνδέσμων κοινής χρήσης μετά από (ημέρες)
+DocBrowserExpireDesc = Οι σύνδεσμοι κοινής χρήσης που δημιούργησε αυτή η ενότητα σταματούν να λειτουργούν τόσες ημέρες μετά το τελευταίο email που τους περιείχε. Οι σύνδεσμοι που μοιράζεστε με το χέρι δεν αφαιρούνται ποτέ. Χρειάζεται την ενότητα Προγραμματισμένες εργασίες. 0 = διατήρηση.
+DocBrowserLinksTitleSetting = Επικεφαλίδα πάνω από τους συνδέσμους κοινής χρήσης
+DocBrowserLinksTitleSettingDesc = Εμφανίζεται πάνω από τη λίστα των συνδέσμων στο email. Κενό = "%s".
+DocBrowserWhere = Πού εμφανίζεται
+DocBrowserWhereDesc = "Προσθήκη από το Dolibarr…" δίπλα στο κουμπί επισύναψης της φόρμας Αποστολή μέσω email κάθε καρτέλας, και σε ενότητες που το χρησιμοποιούν (σύνταξη του Convomail).
+DocBrowserCronExpireShares = Αφαίρεση των ληγμένων συνδέσμων κοινής χρήσης του Document Browser
+DocBrowserCronExpireSharesHelp = Αφαιρεί τους συνδέσμους κοινής χρήσης που δημιούργησε το Document Browser και στάλθηκαν τελευταία φορά πριν από περισσότερο χρόνο από τον ρυθμισμένο
+
+DocBrowserAddFromDolibarr = Προσθήκη από το Dolibarr…
+DocBrowserTitle = Προσθήκη αρχείων από το Dolibarr
+DocBrowserTabLinked = Συνδεδεμένες εγγραφές
+DocBrowserTabProducts = Προϊόντα
+DocBrowserTabDocuments = Έγγραφα
+DocBrowserTabSearch = Αναζήτηση
+DocBrowserDocuments = Έγγραφα
+DocBrowserMedias = Πολυμέσα
+DocBrowserAdd = Προσθήκη
+DocBrowserCancel = Ακύρωση
+DocBrowserNoFiles = Δεν υπάρχουν αρχεία
+DocBrowserNoLinked = Δεν υπάρχει συνδεδεμένη εγγραφή. Επιλέξτε ένα τρίτο μέρος ή ένα έργο στη φόρμα, ή χρησιμοποιήστε τις άλλες καρτέλες.
+DocBrowserSearchProducts = Αναφ. ή ετικέτα προϊόντος
+DocBrowserSearchFiles = Όνομα αρχείου
+DocBrowserSearchHelp = Αναζητά στο ευρετήριο των αρχείων. Ένα αρχείο που αντιγράφηκε κατευθείαν στον διακομιστή βρίσκεται αφού ανοιχτεί η καρτέλα Έγγραφα της εγγραφής του.
+DocBrowserLoading = Φόρτωση…
+DocBrowserRecent = Πρόσφατα έγγραφα του τρίτου μέρους
+DocBrowserContactDocuments = Έγγραφα στα οποία συμμετέχει η επαφή
+DocBrowserWillLink = – πολύ μεγάλο για επισύναψη, θα σταλεί ως σύνδεσμος κοινής χρήσης
+DocBrowserRemove = Αφαίρεση
+DocBrowserError = Δεν ήταν δυνατή η φόρτωση των αρχείων.
+DocBrowserTypeMore = Πληκτρολογήστε τουλάχιστον 2 χαρακτήρες
+DocBrowserNoAccess = Δεν επιτρέπεται να δείτε αυτά τα αρχεία.
+DocBrowserSelected = %s επιλεγμένα
+DocBrowserUp = Πάνω
+DocBrowserFileRefused = Αυτό το αρχείο δεν είναι διαθέσιμο για εσάς.
+DocBrowserCopyFailed = Δεν ήταν δυνατή η αντιγραφή του αρχείου %s.
+DocBrowserLinksTitle = Αρχεία:
+DocBrowserSentAsLinks = %s αρχείο(α) προστέθηκαν στο μήνυμα ως σύνδεσμοι κοινής χρήσης, επειδή τα συνημμένα ήταν πολύ μεγάλα για αποστολή.
+DocBrowserSomeLinksFailed = Ορισμένοι σύνδεσμοι κοινής χρήσης δεν ήταν δυνατό να δημιουργηθούν.

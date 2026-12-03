@@ -1,4 +1,5 @@
 /* Copyright (C) 2026 DPG Supply - Document Browser
+ * Copyright (C) 2026 Nick Fragoulis
  * Dialog to pick files stored in Dolibarr, and its use on core's Send by email form.
  *
  *   DocBrowser.open({
@@ -200,7 +201,12 @@
 				return;
 			}
 			var recentDone = false;
+			var contactDone = false;
 			records.forEach(function (r) {
+				if (r.contactdoc && !contactDone) {
+					contactDone = true;
+					panel.appendChild(el('div', 'docbrowser-subtitle', L('DocBrowserContactDocuments')));
+				}
 				if (r.recent && !recentDone) {
 					recentDone = true;
 					panel.appendChild(el('div', 'docbrowser-subtitle', L('DocBrowserRecent')));

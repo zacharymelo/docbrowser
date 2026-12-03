@@ -1,10 +1,20 @@
 <?php
 /* Copyright (C) 2026 DPG Supply
+ * Copyright (C) 2026 Nick Fragoulis
  *
- * This program is free software: you can redistribute it and/or modify
+ * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
+ * the Free Software Foundation; either version 3 of the License, or
  * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ * or see https://www.gnu.org/
  */
 
 /**
@@ -34,6 +44,26 @@ class DocBrowserService
 
 	/** Recent documents of a third party, per type */
 	const RECENT_LIMIT = 10;
+
+	/**
+	 * Documents of a third party offered in Linked records, newest first, each type up to RECENT_LIMIT:
+	 * element => entity name for getEntity(), creation date column of its table
+	 */
+	const THIRDPARTY_TYPES = array(
+		'propal' => array('propal', 'datec'),
+		'commande' => array('commande', 'date_creation'),
+		'facture' => array('invoice', 'datec'),
+		'supplier_proposal' => array('supplier_proposal', 'datec'),
+		'order_supplier' => array('supplier_order', 'date_creation'),
+		'invoice_supplier' => array('supplier_invoice', 'datec'),
+		'contrat' => array('contract', 'datec'),
+		'fichinter' => array('fichinter', 'datec'),
+		'shipping' => array('expedition', 'date_creation'),
+		'project' => array('project', 'datec'),
+	);
+
+	/** @var int Most records a contact takes part in offered in Linked records */
+	const CONTACT_LIMIT = 30;
 
 	/** @var DoliDB */
 	public $db;
@@ -591,11 +621,12 @@ class DocBrowserService
 
 	/**
 	 * Records linked to an email: the record it is sent from, its third party and project, the contact,
-	 * and the latest proposals, orders and invoices of the third party (files loaded when opened).
+	 * the records the contact takes part in (proposals, orders, projects... where it is a contact), and the
+	 * latest documents of every kind of the third party (files loaded when opened).
 	 *
 	 * @param  array{socid?:int,contactid?:int,projectid?:int,origin?:string,originid?:int} $context Context
 	 * @param  User                                                                         $user    User
-	 * @return array<int,array{element:string,id:int,label:string,picto:string,files:array<int,array<string,mixed>>|null,recent?:bool}>
+	 * @return array<int,array{element:string,id:int,label:string,picto:string,files:array<int,array<string,mixed>>|null,recent?:bool,contactdoc?:bool}>
 	 */
 	public function linked(array $context, User $user)
 	{
@@ -645,6 +676,15 @@ class DocBrowserService
 			$out[] = array('element' => $element, 'id' => $id, 'label' => self::recordLabel($element, $object), 'picto' => self::types()[$element]['picto'], 'files' => $files);
 		}
 
+		$contactid = (int) ($context['contactid'] ?? 0);
+		if ($contactid > 0) {
+			foreach ($this->contactDocuments($contactid, $user) as $r) {
+				if (!isset($seen[$r['element'].':'.$r['id']])) {
+					$seen[$r['element'].':'.$r['id']] = true;
+					$out[] = $r;
+				}
+			}
+		}
 		if ($socid > 0) {
 			foreach ($this->recentDocuments($socid, $user) as $r) {
 				if (!isset($seen[$r['element'].':'.$r['id']])) {
@@ -656,7 +696,59 @@ class DocBrowserService
 	}
 
 	/**
-	 * Latest proposals, orders and invoices of a third party the user may read (files not loaded)
+	 * Records a contact takes part in, as an external contact of the record (llx_element_contact), newest first,
+	 * those the user may read (files not loaded)
+	 *
+	 * @param  int  $contactid Contact
+	 * @param  User $user      User
+	 * @return array<int,array{element:string,id:int,label:string,picto:string,files:null,contactdoc:bool}>
+	 */
+	private function contactDocuments($contactid, User $user)
+	{
+		$out = array();
+		$contact = $this->fetchRecord('contact', $contactid);
+		if (!$contact || !$this->canRead('contact', $contact, $user)) {
+			return $out;
+		}
+		$elements = array();
+		foreach (array_keys(self::THIRDPARTY_TYPES) as $element) {
+			if (self::typeEnabled($element)) {
+				$elements[] = "'".$this->db->escape($element)."'";
+			}
+		}
+		if (empty($elements)) {
+			return $out;
+		}
+		$sql = "SELECT ec.element_id, tc.element FROM ".MAIN_DB_PREFIX."element_contact as ec";
+		$sql .= " INNER JOIN ".MAIN_DB_PREFIX."c_type_contact as tc ON tc.rowid = ec.fk_c_type_contact";
+		$sql .= " WHERE ec.fk_socpeople = ".((int) $contactid)." AND tc.source = 'external'";
+		$sql .= " AND tc.element IN (".$this->db->sanitize(implode(',', $elements), 1).")";
+		$sql .= " ORDER BY ec.rowid DESC";
+		$sql .= $this->db->plimit(self::CONTACT_LIMIT * 2);
+		$resql = $this->db->query($sql);
+		if (!$resql) {
+			return $out;
+		}
+		$rows = array();
+		while ($obj = $this->db->fetch_object($resql)) {
+			$rows[(string) $obj->element.':'.((int) $obj->element_id)] = array((string) $obj->element, (int) $obj->element_id);
+		}
+		$this->db->free($resql);
+		foreach ($rows as $row) {
+			list($element, $id) = $row;
+			$object = $this->fetchRecord($element, $id);
+			if ($object && $this->canRead($element, $object, $user)) {
+				$out[] = array('element' => $element, 'id' => $id, 'label' => self::recordLabel($element, $object), 'picto' => self::types()[$element]['picto'], 'files' => null, 'contactdoc' => true);
+				if (count($out) >= self::CONTACT_LIMIT) {
+					break;
+				}
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Latest documents of a third party the user may read, each kind of THIRDPARTY_TYPES (files not loaded)
 	 *
 	 * @param  int  $socid Third party
 	 * @param  User $user  User
@@ -665,15 +757,15 @@ class DocBrowserService
 	private function recentDocuments($socid, User $user)
 	{
 		$out = array();
-		$entities = array('propal' => 'propal', 'commande' => 'commande', 'facture' => 'invoice');
-		foreach ($entities as $element => $entityname) {
+		foreach (self::THIRDPARTY_TYPES as $element => $info) {
 			if (!self::typeEnabled($element)) {
 				continue;
 			}
+			list($entityname, $datefield) = $info;
 			$table = self::types()[$element]['table'];
 			$sql = "SELECT t.rowid FROM ".MAIN_DB_PREFIX.$table." as t";
 			$sql .= " WHERE t.fk_soc = ".((int) $socid)." AND t.entity IN (".getEntity($entityname).")";
-			$sql .= " ORDER BY t.datec DESC, t.rowid DESC";
+			$sql .= " ORDER BY t.".$datefield." DESC, t.rowid DESC";
 			$sql .= $this->db->plimit(self::RECENT_LIMIT);
 			$resql = $this->db->query($sql);
 			if (!$resql) {

@@ -37,6 +37,7 @@ DocBrowserSearchFiles = File name
 DocBrowserSearchHelp = Searches the file index. A file copied straight onto the server is found once its Documents tab has been opened.
 DocBrowserLoading = Loading…
 DocBrowserRecent = Recent documents of the third party
+DocBrowserContactDocuments = Documents the contact takes part in
 DocBrowserWillLink = – too large to attach, will be sent as a share link
 DocBrowserRemove = Remove
 DocBrowserError = The files could not be loaded.
